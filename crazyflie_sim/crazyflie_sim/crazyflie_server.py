@@ -20,6 +20,9 @@ import rowan
 from std_msgs.msg import String
 from std_srvs.srv import Empty
 
+from geometry_msgs.msg import PoseStamped
+from nav_msgs.msg import Odometry
+import time
 
 # import BackendRviz from .backend_rviz
 # from .backend import *
@@ -140,6 +143,19 @@ class CrazyflieServer(Node):
             msg.data = self._ros_parameters['robot_description'].replace('$NAME', name)
             pub.publish(msg)
 
+            self.cfs[name].pub_pose = self.create_publisher(
+                PoseStamped,
+                name + "/pose",
+                10
+            )
+
+            # Publisher de odom
+            self.cfs[name].pub_odom = self.create_publisher(
+                Odometry,
+                name + "/odom",
+                10
+            )
+
             self.create_service(
                 Empty,
                 name + '/emergency',
@@ -233,6 +249,36 @@ class CrazyflieServer(Node):
         # update the resulting state
         for state, (_, cf) in zip(states_next, self.cfs.items()):
             cf.setState(state)
+
+            # ---- PUBLICAÇÃO DE POSE ----
+            msg_pose = PoseStamped()
+            msg_pose.header.stamp = self.get_clock().now().to_msg()
+            msg_pose.header.frame_id = "world"
+
+            msg_pose.pose.position.x = state.pos[0]
+            msg_pose.pose.position.y = state.pos[1]
+            msg_pose.pose.position.z = state.pos[2]
+
+            msg_pose.pose.orientation.w = state.quat[0]
+            msg_pose.pose.orientation.x = state.quat[1]
+            msg_pose.pose.orientation.y = state.quat[2]
+            msg_pose.pose.orientation.z = state.quat[3]
+
+            cf.pub_pose.publish(msg_pose)
+
+            # ---- PUBLICAÇÃO DE ODOM ----
+            msg_odom = Odometry()
+            msg_odom.header.stamp = msg_pose.header.stamp
+            msg_odom.header.frame_id = "world"
+            msg_odom.child_frame_id = cf.name
+
+            msg_odom.pose.pose = msg_pose.pose
+
+            msg_odom.twist.twist.linear.x = state.vel[0]
+            msg_odom.twist.twist.linear.y = state.vel[1]
+            msg_odom.twist.twist.linear.z = state.vel[2]
+
+            cf.pub_odom.publish(msg_odom)
 
         for vis in self.visualizations:
             vis.step(self.backend.time(), states_next, states_desired, actions)

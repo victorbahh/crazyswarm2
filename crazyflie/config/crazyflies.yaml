@@ -1,129 +1,119 @@
-# named list of all robots
 fileversion: 3
 
 robots:
-  cf231:
+  cf1:
     enabled: true
-    uri: radio://0/80/2M/E7E7E7E7E7
     initial_position: [0.0, 0.0, 0.0]
-    type: cf21  # see robot_types
-    # firmware_params:
-    #   kalman:
-    #     pNAcc_xy: 1.0 # default 0.5
-    # firmware_logging:
-    #   enabled: true
-    #   custom_topics:
-    #     topic_name3: 
-    #       frequency: 1
-    #       vars: ["acc.x", "acc.y"]
-    # reference_frame: "odom_cf231" # use a custom reference frame if no global coordinate system is available
+    uri: radio://0/80/2M/E7E7E7E701
+    type: cf21
+  cf2:
+    enabled: true
+    initial_position: [1.0, 0.0, 0.0]
+    uri: radio://0/80/2M/E7E7E7E702
+    type: cf21
+  cf3:
+    enabled: true
+    initial_position: [2.0, 0.0, 0.0]
+    uri: radio://0/80/2M/E7E7E7E703
+    type: cf21
+  cf4:
+    enabled: true
+    initial_position: [3.0, 0.0, 0.0]
+    uri: radio://0/80/2M/E7E7E7E704
+    type: cf21
 
   cf5:
-    enabled: false
+    enabled: true
+    initial_position: [0.0, 1.0, 0.0]
     uri: radio://0/80/2M/E7E7E7E705
-    initial_position: [0.0, -0.5, 0.0]
-    type: cf21  # see robot_types
-    # firmware_params:
-    #   kalman:
-    #     pNAcc_xy: 1.0 # default 0.5
-    #firmware_logging:
-    #  custom_topics:
-    #    topic_name3: 
-    #      frequency: 1
-    #      vars: ["acc.x", "acc.y", "acc.z"]
-    # reference_frame: "odom_cf5" 
+    type: cf21
+  cf6:
+    enabled: true
+    initial_position: [1.0, 1.0, 0.0]
+    uri: radio://0/80/2M/E7E7E7E706
+    type: cf21
+  cf7:
+    enabled: true
+    initial_position: [2.0, 1.0, 0.0]
+    uri: radio://0/80/2M/E7E7E7E707
+    type: cf21
+  cf8:
+    enabled: true
+    initial_position: [3.0, 1.0, 0.0]
+    uri: radio://0/80/2M/E7E7E7E708
+    type: cf21
 
-# Definition of the various robot types
+  cf9:
+    enabled: true
+    initial_position: [0.0, 2.0, 0.0]
+    uri: radio://0/80/2M/E7E7E7E709
+    type: cf21
+  cf10:
+    enabled: true
+    initial_position: [1.0, 2.0, 0.0]
+    uri: radio://0/80/2M/E7E7E7E70A
+    type: cf21
+  cf11:
+    enabled: true
+    initial_position: [2.0, 2.0, 0.0]
+    uri: radio://0/80/2M/E7E7E7E70B
+    type: cf21
+  cf12:
+    enabled: true
+    initial_position: [3.0, 2.0, 0.0]
+    uri: radio://0/80/2M/E7E7E7E70C
+    type: cf21
+
+  cf13:
+    enabled: true
+    initial_position: [0.0, 3.0, 0.0]
+    uri: radio://0/80/2M/E7E7E7E70D
+    type: cf21
+  cf14:
+    enabled: true
+    initial_position: [1.0, 3.0, 0.0]
+    uri: radio://0/80/2M/E7E7E7E70E
+    type: cf21
+  cf15:
+    enabled: true
+    initial_position: [2.0, 3.0, 0.0]
+    uri: radio://0/80/2M/E7E7E7E70F
+    type: cf21
+  cf16:
+    enabled: true
+    initial_position: [3.0, 3.0, 0.0]
+    uri: radio://0/80/2M/E7E7E7E710
+    type: cf21
+
 robot_types:
   cf21:
     motion_capture:
-      tracking: "librigidbodytracker" # one of "vendor", "librigidbodytracker"
-      # only if enabled; see motion_capture.yaml
+      tracking: "librigidbodytracker"
       marker: default_single_marker
       dynamics: default
     big_quad: false
     battery:
-      voltage_warning: 3.8  # V
-      voltage_critical: 3.7 # V
-    # firmware_params:
-    #   kalman:
-    #     pNAcc_xy: 1.0 # default 0.5
-    #firmware_logging:
-    #   enabled: true
-    #   default_topics:
-    #   pose:
-    #     frequency: 1 # Hz
-    #   custom_topics:
-    #    topic_name3: 
-    #      frequency: 1
-    #      vars: ["acc.x", "acc.y", "acc.z"]
-    # reference_frame: "odom" 
+      voltage_warning: 3.8
+      voltage_critical: 3.7
 
-  cf21_mocap_deck:
-    motion_capture:
-      tracking: "librigidbodytracker" # one of "vendor", "librigidbodytracker"
-      # only if enabled; see motion_capture.yaml
-      marker: mocap_deck
-      dynamics: default
-    big_quad: false
-    battery:
-      voltage_warning: 3.8  # V
-      voltage_critical: 3.7 # V
-    # firmware_params:
-    #   kalman:
-    #     pNAcc_xy: 1.0 # default 0.5
-    #firmware_logging:
-    #   enabled: true
-    #   default_topics:
-    #   pose:
-    #     frequency: 1 # Hz
-    #   custom_topics:
-    #    topic_name3: 
-    #      frequency: 1
-    #      vars: ["acc.x", "acc.y", "acc.z"]
-    # reference_frame: "mocap" 
-
-# global settings for all robots
 all:
-  # firmware logging for all drones (use robot_types/type_name to set per type, or
-  # robots/drone_name to set per drone)
   firmware_logging:
     enabled: true
     default_topics:
-     # remove to disable default topic
       pose:
-        frequency: 10 # Hz
+        frequency: 10
       status:
-        frequency: 1 # Hz
-    #custom_topics:
-    #  topic_name1:
-    #    frequency: 10 # Hz
-    #    vars: ["stateEstimateZ.x", "stateEstimateZ.y", "stateEstimateZ.z", "pm.vbat"]
-    #  topic_name2:
-    #    frequency: 1 # Hz
-    #    vars: ["stabilizer.roll", "stabilizer.pitch", "stabilizer.yaw"]
-  # firmware parameters for all drones (use robot_types/type_name to set per type, or
-  # robots/drone_name to set per drone)
+        frequency: 1
   firmware_params:
     commander:
       enHighLevel: 1
     stabilizer:
-      estimator: 2 # 1: complementary, 2: kalman
-      controller: 2 # 1: PID, 2: mellinger
-    # ring:
-    #   effect: 16 # 6: double spinner, 7: solid color, 16: packetRate
-    #   solidBlue: 255 # if set to solid color
-    #   solidGreen: 0 # if set to solid color
-    #   solidRed: 0 # if set to solid color
-    #   headlightEnable: 0
+      estimator: 2
+      controller: 2
     locSrv:
       extPosStdDev: 1e-3
       extQuatStdDev: 0.5e-1
-    # kalman:
-    #   resetEstimation: 1
-  # reference frame for on-board state-estimate of all drones (use robot_types/type_name to set per type, or
-  # robots/drone_name to set per drone)
   reference_frame: "world"
   broadcasts:
-    num_repeats: 15 # number of times broadcast commands are repeated
-    delay_between_repeats_ms: 1 # delay in milliseconds between individual repeats
+    num_repeats: 15
+    delay_between_repeats_ms: 1
